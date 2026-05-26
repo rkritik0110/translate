@@ -18,7 +18,7 @@ const schema = z.object({
   /**
    * The port that the server will listen on.
    */
-  CAPACITOR_SERVER_PORT: z.string().default('4200').transform(stringToNumber),
+  CAPACITOR_SERVER_PORT: z.string().default('4201').transform(stringToNumber),
 });
 
 export const env = schema.parse(dotenv.config().parsed ?? {});

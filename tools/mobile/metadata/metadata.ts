@@ -178,7 +178,7 @@ async function main() {
     const page = await context.newPage();
     await page.route('https://**/*', route => route.abort()); // disallow external traffic
     await Promise.all([
-      page.goto('http://localhost:4200/', {waitUntil: 'networkidle'}),
+      page.goto('http://localhost:4201/', {waitUntil: 'networkidle'}),
       page.waitForSelector('mat-tab-group', {state: 'attached'}), // Wait until language file is loaded
     ] as Promise<any>[]);
 

@@ -24,5 +24,66 @@
         </div>
       </div>
     </app-drop-pose-file>
+
+    <!-- Send Message Button -->
+    <div id="danger-send-wrapper">
+      <ion-button id="danger-send-btn" expand="block" color="danger" [disabled]="isSending" (click)="sendDangerEmail()">
+        <ion-icon slot="start" name="alert-circle"></ion-icon>
+        @if (isSending) {
+          Sending...
+        } @else if (sendSuccess) {
+          ✓ Sent Successfully
+        } @else if (sendError) {
+          ✗ {{ errorMessage || 'Failed to Send' }}
+        } @else {
+          Send Message
+        }
+      </ion-button>
+    </div>
+
+    <!-- Video to Text Translation Section -->
+    <div id="video-translate-card">
+      <div id="video-translate-header">
+        <ion-icon name="videocam"></ion-icon>
+        <span>Sign Language Video Translation</span>
+      </div>
+      <div id="video-translate-body">
+        <div
+          id="video-upload-area"
+          (click)="videoFileInput.click()"
+          (dragover)="onDragOver($event)"
+          (dragleave)="onDragLeave($event)"
+          (drop)="onDrop($event)"
+          [class.dragging]="isDragging"
+          [class.has-video]="videoUrl">
+          @if (!videoUrl) {
+            <ion-icon name="cloud-upload" class="upload-icon"></ion-icon>
+            <p class="upload-title">Upload Sign Language Video</p>
+            <p class="upload-subtitle">Drag & drop or click to browse</p>
+            <p class="upload-formats">Supports MP4, WebM, MOV</p>
+          } @else {
+            <video [src]="videoUrl" controls autoplay playsinline class="uploaded-video"></video>
+          }
+        </div>
+        <input #videoFileInput type="file" accept="video/*" hidden (change)="onVideoSelected($event)" />
+
+        @if (videoUrl) {
+          <div id="video-translation-output">
+            <div class="translation-label">Translation</div>
+            @if (isTranslating) {
+              <div class="translating-indicator">
+                <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+                Translating...
+              </div>
+            } @else if (translatedText) {
+              <div class="translated-text">{{ translatedText }}</div>
+            }
+          </div>
+          <ion-button id="clear-video-btn" fill="outline" size="small" (click)="clearVideo()">
+            Upload Another Video
+          </ion-button>
+        }
+      </div>
+    </div>
   </div>
 </ion-content>
