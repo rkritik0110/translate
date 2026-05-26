@@ -6,27 +6,6 @@
   flex: 1;
 }
 
-// Header background with gradient fade
-@media #{breakpoints.$breakpoint-gt-xs} {
-  .container::before {
-    background: linear-gradient(
-      135deg,
-      var(--app-tinted-background-color) 0%,
-      rgba(var(--ion-color-primary-rgb, 66, 133, 244), 0.08) 50%,
-      transparent 100%
-    );
-    border-bottom: 1px solid rgba(var(--ion-color-primary-rgb, 66, 133, 244), 0.2);
-    content: '';
-    display: block;
-    height: 106px;
-    width: 100%;
-    position: absolute;
-    z-index: -1;
-    left: 0;
-    @include anim.animate-fade-in(md3.$md3-duration-long2);
-  }
-}
-
 // Container
 .container {
   @include anim.animate-fade-in(md3.$md3-duration-medium2);
@@ -161,59 +140,4 @@ ntkme-github-button {
 #version {
   cursor: help;
   font-family: monospace;
-}
-
-// Privacy disclaimer with gradient background
-.disclaimer {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 13px;
-  text-align: end;
-  margin-left: auto;
-  max-width: max-content;
-  padding: 10px 14px;
-  background: linear-gradient(
-    135deg,
-    rgba(var(--ion-color-primary-rgb, 66, 133, 244), 0.08) 0%,
-    rgba(var(--ion-color-secondary-rgb, 156, 39, 176), 0.05) 100%
-  );
-  border-radius: md3.$md3-radius;
-  border: 1px solid rgba(var(--ion-color-primary-rgb, 66, 133, 244), 0.15);
-  transition: all md3.$md3-duration-short4 md3.$md3-easing-emphasized;
-
-  &:hover {
-    background: linear-gradient(
-      135deg,
-      rgba(var(--ion-color-primary-rgb, 66, 133, 244), 0.12) 0%,
-      rgba(var(--ion-color-secondary-rgb, 156, 39, 176), 0.08) 100%
-    );
-    border-color: rgba(var(--ion-color-primary-rgb, 66, 133, 244), 0.25);
-  }
-
-  &-icon {
-    font-size: 18px;
-    color: rgba(var(--ion-color-primary-rgb, 66, 133, 244), 0.8);
-    flex-shrink: 0;
-  }
-
-  &-text {
-    color: rgba(0, 0, 0, 0.7);
-
-    @media (prefers-color-scheme: dark) {
-      color: rgba(255, 255, 255, 0.75);
-    }
-  }
-
-  &-link {
-    color: var(--ion-color-primary);
-    text-decoration: none;
-    font-weight: 500;
-    transition: opacity md3.$md3-duration-short4 md3.$md3-easing-standard;
-
-    &:hover {
-      opacity: 0.8;
-      text-decoration: underline;
-    }
-  }
 }

@@ -66,6 +66,7 @@
     "@capacitor/share": "8.0.0",
     "@capacitor/splash-screen": "8.0.0",
     "@ctrl/ngx-github-buttons": "9.0.0",
+    "@emailjs/browser": "^4.4.1",
     "@google/model-viewer": "4.1.0",
     "@ionic/angular": "8.7.14",
     "@jsverse/transloco": "8.2.0",
